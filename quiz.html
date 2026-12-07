@@ -361,6 +361,143 @@ combined: [
 });
 </script>
 <script>
+QUIZ.push({
+title: "7. Data and sync",
+mcq: [
+["During a network partition, offline-first chooses:", ["Availability", "Strong consistency", "Neither", "No partition tolerance"], "It keeps working locally."],
+["In offline-first design the UI's source of truth is:", ["The local database", "The server", "The HTTP cache", "Push messages"], "The network is only for sync."],
+["Which suits online-first best?", ["Seat booking with payment", "Personal notes", "Field inspection drafts", "A to-do list"], "It must not double-book."],
+["SQLite is:", ["An embedded library with a single database file", "A remote database server", "A key-value cloud service", "A caching header"], "No server process."],
+["Why use a UUID as the id?", ["Records created offline will not clash", "It sorts by time reliably", "It replaces versions", "It encrypts the row"], "No server is needed to allocate it."],
+["A tombstone is:", ["A marker so a delete can be synced", "A cached response", "A failed retry", "A server log cursor"], "Soft delete."],
+["A transaction guarantees that:", ["All changes are written, or none", "Data syncs instantly", "Conflicts never happen", "The schema upgrades"], "E.g. task update plus outbox entry."],
+["Stale-while-revalidate:", ["Shows cached data and refreshes in the background", "Waits for the server first", "Deletes the cache on read", "Never refreshes"], "Good for responsive UI."],
+["An outbox entry is removed:", ["After the server confirms it", "As soon as it is sent", "When the app closes", "Every hour"], "So nothing is lost."],
+["A sync cursor is:", ["A server-issued position in the change log", "The phone's clock time", "A record version", "An ETag"], "It covers the whole dataset."],
+["Updating from v3 when the server is at v4 should return:", ["409 Conflict", "304 Not Modified", "200 OK and overwrite", "404"], "Optimistic concurrency."],
+["The main danger of last-write-wins is:", ["Silently losing updates", "Too much user interaction", "High complexity", "Extra round trips"], "It also trusts device clocks."],
+["Read-your-writes is a:", ["Session guarantee", "Form of caching eviction", "Conflict type", "CAP letter"], "You see your own change."],
+["Field-level merge is safe when:", ["Edited fields are independent", "Both edit the same field", "Fields depend on each other", "Clocks agree"], "Otherwise a policy is needed."],
+["A CRDT is:", ["A data type that merges without conflicts", "A transport protocol", "A database index", "A permission"], "E.g. counters."]
+],
+short: [
+["Explain CAP in mobile terms.", ["Define C, A, P", "Offline phone is a partition", "Choose wait or work locally", "Offline-first chooses A"], "A disconnected phone must either block to stay consistent or work locally and accept temporary divergence."],
+["Compare online-first and offline-first.", ["Source of truth", "Behaviour offline", "Consistency and complexity", "Suitable examples"], "Online-first relies on the server; offline-first uses the local database and syncs later."],
+["Describe the outbox pattern.", ["Queue in same transaction", "Order", "Idempotency key", "Remove after OK"], "Changes and queue entries are written together and replayed safely."],
+["Distinguish version, ETag and cursor.", ["Version: record, writes", "ETag: resource, reads", "Cursor: dataset"], "They answer different questions: conflict, re-download, and what is new."],
+["List ways to resolve conflicts.", ["Reject and retry", "Field merge", "Ask user", "CRDT"], "Choose by how safe automatic merging is."]
+],
+essay: [
+["Design offline-first sync for field workers editing job records.", ["Local schema", "Outbox and idempotency", "Push then pull with cursor", "Conflict detection and resolution", "Sync triggers and UI states", "Evaluation metrics"], "Use SQLite with sync columns, a transactional outbox, delta sync, version checks and a defined resolution policy; measure lost updates, bytes and time."],
+["Why should device timestamps not decide conflicts?", ["Clock skew", "User can change clocks", "Record 42 example", "Server versions"], "Order must come from the server."]
+],
+combined: [
+["(Lectures 1-7) A delivery app must record signatures in basements and sync later without duplicates or data loss. Design and justify.", ["L2/L3: weak signal, handover", "L4: safe retry, idempotency", "L5: WorkManager, process death", "L6: repository layer and tests", "L7: outbox, conflicts, delta sync"], "Store locally behind a repository, queue in an outbox, sync with WorkManager using keys, and test conflict cases."]
+]
+});
+QUIZ.push({
+title: "8. Location",
+mcq: [
+["Who gave the common definition of context used in the lecture?", ["Dey", "Brewer", "Kumar", "Cisco"], "Dey, 2001."],
+["How many satellites are needed for a 3D fix?", ["4", "1", "2", "3"], "x, y, z and clock error."],
+["GNSS finds position using:", ["Distances from signal travel time", "Only angles", "Wi-Fi names", "Barometer pressure"], "Trilateration."],
+["Which is cheapest in energy but coarse?", ["Cell-ID", "GNSS", "Wi-Fi RTT", "Camera"], "Location is the tower area."],
+["Wi-Fi fingerprinting needs:", ["A survey of signal strengths at known points", "Four satellites", "A gyroscope only", "A cable"], "Then live scans are matched."],
+["For city-level news choose which priority?", ["Low power", "High accuracy", "Fastest sensor rate", "Native geofence only"], "About 10 km is enough."],
+["With radius 100 m, reading 92 m ± 70 m should, by the safer rule:", ["Not trigger enter", "Trigger enter", "Trigger exit", "Disable GPS"], "92 + 70 > 100."],
+["Which sensor measures rotation rate?", ["Gyroscope", "Barometer", "Magnetometer", "Accelerometer"], "Magnetometer gives heading."],
+["Dead reckoning is used to:", ["Estimate position during GNSS gaps from motion sensors", "Encrypt traces", "Sync conflicts", "Measure RSSI"], "It drifts over time."],
+["A step counter is:", ["A software (fused) sensor", "A satellite", "A beacon", "A permission"], "Computed from other sensors."],
+["In the walking recogniser the feature is:", ["Variance of acceleration magnitude", "Battery level", "Cell ID", "Screen brightness"], "Near zero when still."],
+["'Find ATMs near me' is a:", ["Pull service", "Push service", "Geofence dwell", "Passive sensor"], "The user asks."],
+["Android native geofencing allows per app up to:", ["100 geofences", "4", "1,000", "Unlimited"], "It is OS managed."],
+["Removing names from location traces:", ["Does not make them anonymous", "Fully anonymises them", "Removes inference risk", "Is the same as encryption"], "Movement patterns are unique."],
+["Sending only enter and exit events is an example of:", ["Data minimisation", "Fingerprinting", "Trilateration", "Dead reckoning"], "The trace stays on the phone."]
+],
+short: [
+["Compare GNSS, Wi-Fi, BLE and Cell-ID.", ["Accuracy", "Energy", "Indoor use", "Trade-off"], "More accuracy generally costs more energy or infrastructure."],
+["Why is geofencing near a boundary unreliable and how is it improved?", ["Accuracy radius", "Stale readings", "False and missed events", "Use accuracy in the rule"], "Enter only when distance plus accuracy is inside; consider dwell or hysteresis."],
+["Describe the activity recognition pipeline.", ["Sense", "Window", "Features", "Classify", "Act"], "Sample, slice, compute variance, threshold, respond."],
+["List three location privacy risks and three protections.", ["Tracking, inference, sharing", "Minimisation, coarse, on-device or obfuscation"], "Collect less, less precisely, and keep it local."]
+],
+essay: [
+["Design a battery-aware, privacy-respecting location reminder app.", ["Context used", "Positioning choice", "Geofence type and rule", "Update interval trade-off", "Permissions", "Privacy"], "Use OS geofencing with coarse location where possible, accuracy-aware rules and event-only reporting."],
+["Discuss the trade-off between update interval, detection delay, data and energy.", ["Requested vs delivered", "Activity example numbers", "Radio energy", "Emulator limits"], "Shorter intervals detect sooner but cost more."]
+],
+combined: [
+["(Lectures 1-8) A ride-hailing driver app tracks position through tunnels and poor coverage. Explain the full design.", ["L8: fused location and dead reckoning", "L3: handover", "L5: foreground service", "L7: queue and sync", "L4: efficient API", "L8: privacy"], "Fuse sensors, run a location foreground service, queue updates locally, batch uploads and minimise retention."]
+]
+});
+QUIZ.push({
+title: "9. Security",
+mcq: [
+["Verified boot means:", ["Each stage checks the signature of the next", "Apps are never updated", "The user types a password twice", "All traffic is encrypted"], "Tampered systems are detected."],
+["To stop other apps starting an unneeded component:", ["Set exported=false", "Use implicit intents", "Add a deep link", "Disable signing"], "Least exposure."],
+["Why are in-app root checks weak?", ["The attacker controls the device and can bypass them", "Root cannot be detected at all by anyone", "They need NFC", "They break TLS"], "Use server-side attestation as a signal."],
+["Malware that draws a fake login over a bank app uses:", ["An overlay attack", "Certificate pinning", "PKCE", "BOLA"], "It captures credentials."],
+["A mobile app is a:", ["Public client", "Confidential client", "Certificate authority", "Authorization server"], "Secrets in it can be extracted."],
+["PKCE protects against:", ["Use of an intercepted authorization code", "SQL migrations", "Battery drain", "GPS spoofing"], "The verifier is needed."],
+["Which token tells the app who the user is?", ["ID token", "Access token", "Refresh token", "ETag"], "Never send it to an API."],
+["A JWT payload is:", ["Readable by anyone holding it", "Encrypted by default", "Hidden by the signature", "Stored only on the server"], "Base64url encoding."],
+["Where should an access token be stored?", ["Keystore or Keychain based secure storage", "SharedPreferences", "Logs", "Clipboard"], "Hardware-backed protection."],
+["TLS 1.3 handshake takes:", ["One round trip", "Two round trips", "Four", "None ever, always"], "1.2 needed two."],
+["A risk of certificate pinning is:", ["Users locked out after certificate rotation", "No encryption", "Rogue CAs accepted", "Plain HTTP allowed"], "Pin a backup key."],
+["Reading another user's order by changing the ID is:", ["BOLA", "MITM", "Overlay", "Sideloading"], "Check ownership."],
+["Where must authorisation be enforced?", ["On the server", "Only in the app UI", "In obfuscated code", "In the keyboard"], "Attackers can call the API directly."],
+["A secure app that collects far more than needed:", ["Violates privacy", "Is private by definition", "Needs no consent", "Has BOLA"], "Privacy differs from security."],
+["Sri Lanka's data protection law in the lecture is:", ["PDPA No. 9 of 2022", "GDPR only", "RFC 8252", "OWASP MASVS"], "Similar principles to GDPR."]
+],
+short: [
+["Name the layers of the mobile attack surface with a threat each.", ["Device", "App", "Network", "Backend", "User"], "Theft, reverse engineering, MITM, broken auth, phishing."],
+["Explain the authorization code flow with PKCE.", ["Verifier and challenge", "System browser login", "Code", "Exchange with verifier", "Tokens"], "Only the app that made the challenge can redeem the code."],
+["List JWT pitfalls and fixes.", ["alg none", "No expiry", "Hard-coded secret", "Sensitive payload"], "Pin algorithm, expire quickly, protect keys, minimise claims."],
+["What is BOLA and how is it fixed?", ["Missing ownership check", "Changing IDs", "Check owner on server", "Return 404"], "Authorise every object."],
+["State privacy-by-design principles.", ["Minimisation", "Purpose limitation", "Consent", "Retention", "User rights"], "Collect little, use as stated, delete."]
+],
+essay: [
+["Apply defence in depth to a mobile banking application.", ["Device", "App and storage", "Auth", "Network", "Backend", "Privacy"], "Show that if one layer fails another still protects."],
+["Discuss mobile malware routes and defences.", ["Social engineering", "Types", "Accessibility abuse", "Platform and developer defences"], "Combine platform checks, server detection and user awareness."]
+],
+combined: [
+["(Lectures 1-9) A health app stores records offline, tracks location and syncs to a cloud API. Identify risks and design protections.", ["L7: encrypted local DB and sync", "L8: location minimisation", "L9: PKCE, secure storage, TLS", "L9: BOLA and validation", "L5: permissions", "L2/L3: untrusted networks"], "Encrypt at rest and in transit, authorise every record, minimise sensors and handle sync safely."]
+]
+});
+QUIZ.push({
+title: "10. Cloud and edge",
+mcq: [
+["Which is serverless?", ["Cloud Functions / AWS Lambda", "A cloudlet in a building", "SQLite", "A gNB"], "Runs when called."],
+["A cloudlet is usually reached over:", ["One Wi-Fi hop", "A satellite", "NFC", "A cable to the phone"], "Nearby small cloud."],
+["MEC servers are located:", ["In the operator network near base stations", "Only inside the phone", "In a distant region only", "In the SIM"], "ETSI standard."],
+["Local breakout in 5G is done by the:", ["UPF", "SIM", "ETag", "ART"], "It routes edge traffic locally."],
+["Offloading is most attractive when a task has:", ["Much computation and little data", "Little computation and much data", "Little of both", "No network"], "C/M large, D/B small."],
+["MAUI relies on:", ["Developer-marked offloadable code", "Fully automatic analysis", "No runtime decision", "Only fog gateways"], "CloneCloud is automatic."],
+["Simplified offload time is:", ["D/B + C/S + RTT", "C/M + D", "B/D + S/C", "RTT only"], "Compare with C/M."],
+["C = 4×10^9 cycles on a 2×10^9 cycles/s phone takes:", ["2 s", "0.5 s", "8 s", "0.2 s"], "C / M."],
+["Uploading 2 MB at 8 Mbps takes:", ["2 s", "0.25 s", "4 s", "16 s"], "2 MB = 16 Mbit."],
+["In the activity, between 9.1 and 12 Mbps:", ["Offload is faster but local saves energy", "Local wins both", "Offload wins both", "Neither works"], "Two break-even points."],
+["The edge mainly reduces which latency part?", ["Propagation", "Phone processing", "Data size", "Battery"], "It is closer."],
+["An overloaded edge server:", ["Can be slower than the cloud", "Is always fastest", "Has unlimited capacity", "Removes queuing"], "Queuing dominates."],
+["Admission control decides:", ["Whether to accept a task", "Which cell serves the user", "The JWT expiry", "The SQLite schema"], "One of seven decisions."],
+["Moving a service to follow the user is:", ["Service migration", "Trilateration", "Delta sync", "Obfuscation"], "Like handover for computation."],
+["The offloading optimisation resembles:", ["A knapsack problem", "A sorting problem", "Trilateration", "Hashing"], "NP-hard; heuristics."]
+],
+short: [
+["Compare cloudlet, fog and MEC.", ["Idea", "Location", "Goal", "Example"], "Different origins with the shared aim of computing nearer."],
+["Compare static and dynamic offloading.", ["Design time vs runtime", "Overhead", "Adaptability"], "Dynamic adapts to changing networks."],
+["Calculate: C = 6×10^9, M = 2×10^9, S = 20×10^9, D = 8 Mbit, B = 16 Mbps, RTT = 50 ms. Should you offload for time?", ["Local 3 s", "Upload 0.5 s", "Server 0.3 s", "Total 0.85 s", "Offload"], "Local is 3 s; offload is 0.5 + 0.3 + 0.05 = 0.85 s, so offload."],
+["What does the energy model leave out?", ["Tail energy", "Receiving", "Idle in RTT/queue", "Data preparation", "Server energy"], "It estimates only part of phone energy."]
+],
+essay: [
+["Decide where each part of an AR application should run and justify it.", ["Device, edge, cloud split", "Latency and uplink", "Partial offloading", "Fallback", "Privacy"], "Immediate tracking local, heavy recognition at the edge, storage in cloud."],
+["Discuss resource management and mobility in edge computing.", ["Seven decisions", "Load", "Migration trade-off", "Optimisation"], "Capacity is limited, so decisions and heuristics are needed."]
+],
+combined: [
+["(Lectures 1-10) Design a smart-city video analytics system from cameras to cloud, covering networking, data, security and performance.", ["L3: connectivity and slicing", "L4: API and messaging", "L7: buffering and sync", "L9: encryption and privacy", "L10: edge processing, offload model", "L10: allocation and p95"], "Process video at the edge, send events only, secure and buffer them, and measure tail latency."],
+["(Lectures 1-10) 'Design for change and failure, then measure.' Discuss using examples from the whole course.", ["Wireless variation", "Handover", "Retry and idempotency", "Process death", "Offline sync", "p95 and break-even measurement"], "Link each layer's failure to a design response and a metric."]
+]
+});
+</script>
+<script>
 const TYPES = { mcq: "Multiple choice", short: "Short answer", essay: "Essay", combined: "Combined exam" };
 const KEY = "mcs4302-revision";
 let saved = {};
