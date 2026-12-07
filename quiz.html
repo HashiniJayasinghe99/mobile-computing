@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCS4302 Revision</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#667085; --line:#d9dee6; --accent:#2457d6; --good:#e3f5e8; --goodline:#2e8b4e; --bad:#fdeaea; --badline:#c43d3d; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12151b; --card:#1b2029; --ink:#e8ebf0; --muted:#98a2b3; --line:#313846; --accent:#7da2ff; --good:#173323; --goodline:#4caf72; --bad:#3a1d1f; --badline:#e06a6a; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:1.4rem; margin:0 0 12px; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { cursor:default; }
+  nav button.on { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; }
+  .card p { margin:0 0 10px; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; }
+  .opt.right { background:var(--good); border-color:var(--goodline); }
+  .opt.wrong { background:var(--bad); border-color:var(--badline); }
+  .note { border-left:4px solid var(--accent); padding:4px 12px; margin-top:10px; }
+  textarea { box-sizing:border-box; width:100%; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px; margin-bottom:8px; }
+  label { display:block; margin:4px 0; }
+  .muted { color:var(--muted); }
+  #score { font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MCS4302 Mobile Computing: Revision</h1>
+  <nav id="lectures" aria-label="Lecture"></nav>
+  <nav id="types" aria-label="Question type"></nav>
+  <div id="score" aria-live="polite"></div>
+  <div id="list"></div>
+</main>
+
+<script>window.QUIZ = [];</script>
+<script>
+QUIZ.push({
+title: "1. Introduction",
+mcq: [
+["What is the main difference between mobile and traditional computing?", ["The operating environment keeps changing", "The screen is smaller", "Mobile devices cannot store data", "Mobile systems never use servers"], "Location, network, context and resources can all change while the system runs."],
+["Which best defines mobile computing?", ["Access to processing, data and services while users or devices move, usually wirelessly", "Writing applications for Android and iOS only", "Using a portable computer with no network", "Running every task in the cloud"], "The ideas are mobility, wireless communication and distributed services."],
+["A laptop is used offline on a train and connected later. This is best described as:", ["Portable computing", "Mobile computing", "Context-aware computing", "Pervasive computing"], "The device can be carried, but it does not stay connected while moving."],
+["A phone switches from home Wi-Fi to 5G. Which form of mobility is this mainly?", ["Device mobility", "User mobility", "Service mobility", "Economic mobility"], "The same device changes its point of network attachment."],
+["A call continues while you travel between networks. This illustrates:", ["Session mobility", "User mobility", "Portable computing", "Service discovery"], "An active session survives the change."],
+["Checking your email from home, the train and campus illustrates:", ["User mobility", "Session mobility", "Edge computing", "Pervasive computing"], "The person moves and can still reach the service."],
+["Pervasive computing focuses mainly on:", ["Computing embedded into everyday objects and environments", "Higher cellular data rates", "Carrying laptops between offices", "Centralised mainframes"], "Ubiquitous stresses access everywhere; pervasive stresses embedding everywhere."],
+["Which is a main advantage of edge computing?", ["Lower latency through processing close to the user", "Unlimited storage compared with the cloud", "No need for any network", "It removes all privacy risk"], "The edge is nearby, which also reduces traffic to the cloud."],
+["What is the trade-off of moving processing to the backend?", ["It saves device resources but adds delay and network dependence", "It saves bandwidth but drains the battery more", "It improves privacy but prevents data sharing", "It removes the need for an API"], "Remote processing depends on the connection."],
+["Which design response best suits intermittent connectivity?", ["Cache data locally and support offline operation", "Increase the screen resolution", "Poll the server continuously", "Discard unsent data"], "Design for disconnection from the start."],
+["Which is NOT typically a mobile device resource constraint?", ["Unlimited mains power", "Battery capacity", "Memory", "Heat"], "Mobile devices run on limited battery."],
+["Which network generation brought high-speed IP connectivity and app-centric smartphones?", ["4G", "2G", "3G", "1G"], "4G made streaming and cloud apps practical."],
+["Rich sensing improves personalisation but mainly increases:", ["Privacy risk", "Screen size", "Cable cost", "Channel bandwidth"], "This is the sensing versus privacy trade-off."]
+],
+short: [
+["Define mobile computing and name its three basic parts.", ["Users or devices access processing, data and services while moving", "Usually through wireless connectivity", "Mobile device + communication + services"], "Mobile computing is computing in which users or devices can access processing, data and services while moving, usually through wireless connectivity. It combines a mobile device, communication and services."],
+["Distinguish portable, mobile and context-aware computing.", ["Portable: the device can be carried", "Mobile: stays connected while location or network changes", "Context-aware: adapts to location, activity, sensors or nearby devices", "An example for each"], "A portable device can simply be carried (a laptop used offline). Mobile computing keeps the user connected while moving (maps on a phone). Context-aware computing also adapts to the situation (suggesting a route based on location and traffic)."],
+["List and explain the four forms of mobility.", ["User mobility", "Device mobility", "Session mobility", "Service mobility"], "User: the person moves and still reaches services. Device: the device changes network attachment. Session: an active session continues during the change. Service: a service stays available wherever the user or device is."],
+["Differentiate ubiquitous computing from pervasive computing.", ["Ubiquitous: available anywhere, anytime", "Pervasive: embedded into objects and environments", "An example of each", "The terms overlap"], "Ubiquitous computing stresses access everywhere, such as one service across many devices. Pervasive computing stresses computing built into surroundings, such as a smart building. The two overlap in practice."],
+["Name four network constraints a mobile application must handle.", ["Variable bandwidth", "Changing latency", "Handover and loss or disconnection", "Communication cost (energy and metered data)"], "Bandwidth varies with signal and congestion, latency changes even while connected, handover or loss interrupts communication, and network use costs energy and data."]
+],
+essay: [
+["A ride-hailing app tracks drivers, receives trip requests and uses cloud services. Discuss how to design it so it stays useful while the user, network and context change.", ["Components: phone and app, GPS and sensors, Wi-Fi/cellular, cloud APIs, database, routing", "Mobility: changing location, handover, session continuity", "Constraints: latency, bandwidth, disconnection, battery", "Responses: cache, queue, safe retry, adapt GPS and update frequency", "Privacy: minimise data, permissions, encryption, access control", "States at least one trade-off and justifies a choice"], "Describe the system components, then the mobility involved (device and session mobility as the phone hands over). Explain each constraint and give a matching design response: local caching and queuing for disconnections, safe retries to avoid duplicate actions, and adaptive GPS frequency for battery. Protect location and trip data by collecting only what is needed, with encryption and access control. Conclude with a trade-off, such as tracking accuracy against battery life."],
+["\"Mobile computing is a systems problem, not only an app development problem.\" Discuss.", ["Device, network, backend/cloud, edge, security and privacy", "Behaviour depends on the whole ecosystem", "Where computation should run and why", "Effect of changing connectivity and resources", "A concrete application example"], "Agree and justify: an app is one part of an ecosystem. Explain the role of each part, show how network or backend problems change what the user experiences, discuss device versus edge versus cloud placement using latency, privacy, energy and bandwidth, and illustrate with a delivery or banking service."],
+["Discuss the main trade-offs in mobile system design.", ["Performance versus battery", "Local versus cloud or edge", "Rich sensing versus privacy", "Always online versus resilience", "No single best design; depends on application and context"], "Explain both sides of each trade-off with an example, then argue that the right balance depends on the application. A navigation app may accept more battery use for accuracy; a health app may keep data local for privacy."]
+]
+});
+</script>
+<script>
+QUIZ.push({
+title: "2. Wireless basics",
+mcq: [
+["Which statement about frequency and wavelength is correct?", ["Higher frequency means shorter wavelength", "Higher frequency means longer wavelength", "They are unrelated", "Wavelength equals frequency times the speed of light"], "Wavelength = c / f."],
+["What does 'unlicensed spectrum' mean?", ["Shared use without individual licences, but under technical rules", "No rules apply at all", "Only mobile operators may use it", "It cannot carry data"], "Devices must still obey power and emission rules."],
+["Compared with higher frequencies, lower frequencies generally:", ["Travel farther and penetrate obstacles better", "Offer wider channels", "Need smaller antennas", "Cannot be reflected"], "This holds under comparable conditions."],
+["A signal bending around the edge of a building is called:", ["Diffraction", "Reflection", "Scattering", "Multiplexing"], "Reflection bounces, diffraction bends, scattering spreads."],
+["Which variation is slower and caused by large obstructions?", ["Shadowing", "Fast multipath fading", "Thermal noise", "Co-channel interference"], "Buildings and terrain create dead spots."],
+["Signal strength is good but loss rises in a crowded lecture hall. The likely cause is:", ["Interference and contention", "Path loss", "Shadowing", "Short wavelength"], "Many devices compete for a shared channel."],
+["Bandwidth, in the strict sense, is measured in:", ["Hertz", "Bits per second", "Decibels", "Seconds"], "It is the frequency range of the channel. Data rate is in bit/s."],
+["Which ordering is correct?", ["Throughput ≤ PHY data rate", "PHY data rate ≤ throughput", "Throughput is always equal to PHY data rate", "Throughput is measured in Hz"], "Overhead, contention and retries reduce useful delivery."],
+["Using C = B log2(1 + SNR) with B = 20 MHz and SNR = 15 (ratio), C is:", ["80 Mb/s", "300 Mb/s", "20 Mb/s", "320 Mb/s"], "log2(16) = 4, and 4 × 20 = 80."],
+["Why do higher Wi-Fi bands allow wider channels?", ["More spectrum is allocated and available there", "A high carrier frequency automatically widens channels", "Higher bands have no interference", "They use no modulation"], "The slide stresses allocation, not frequency itself."],
+["QAM changes which properties of the carrier?", ["Amplitude and phase", "Frequency only", "Amplitude only", "Frequency and wavelength"], "Many states give a high rate but need good SNR."],
+["Which technique splits a wide channel into many orthogonal subcarriers?", ["OFDM", "TDM", "CSMA/CA", "ASK"], "OFDM handles multipath well."],
+["Why does Wi-Fi use collision avoidance instead of detection?", ["A device cannot reliably detect a collision while transmitting", "Collisions never happen on Wi-Fi", "The access point schedules every bit", "Detection needs a licence"], "So it listens first and uses random backoff."],
+["How does cellular access mainly differ from Wi-Fi?", ["The base station schedules time and frequency resources", "Phones compete using only random backoff", "It uses a cable", "There is no acknowledgement"], "Wi-Fi contends; cellular schedules."]
+],
+short: [
+["Compare wired and wireless communication.", ["Dedicated path vs shared medium", "Stable vs location-dependent quality", "Interference and contention in wireless", "Wireless supports mobility"], "Wired links have a dedicated, usually stable path but limit movement. Wireless shares the radio medium, varies with location and suffers interference, but supports mobility."],
+["Explain multipath propagation and its effect.", ["Several copies arrive by different paths", "Different times and phases", "Constructive and destructive combination", "Quality fluctuates with small movements"], "Reflection, diffraction and scattering create copies that arrive at different times and phases. They can reinforce or cancel, so signal quality changes even with small movement."],
+["Distinguish bandwidth, PHY data rate and throughput.", ["Bandwidth: frequency range (Hz)", "PHY rate: bit rate for the link configuration", "Throughput: useful data delivered", "Reasons throughput is lower"], "Bandwidth is the channel's frequency range. PHY data rate is the configured transmission rate. Throughput is the useful data actually delivered, reduced by overhead, contention, retries and interference."],
+["Describe the CSMA/CA procedure.", ["Listen", "Wait if busy", "Random backoff", "Transmit", "ACK, or retry if none"], "A station senses the channel, waits while busy, waits a random backoff, transmits, and expects an ACK. Without an ACK it contends again and retransmits."],
+["What is SNR and why does it matter?", ["Signal power divided by noise power", "Often in dB", "High SNR: higher rates, fewer errors", "Low SNR: errors, retries, instability"], "SNR is the ratio of signal power to noise power. A high value allows denser modulation and higher rates; a low value causes errors and retransmissions."]
+],
+essay: [
+["Explain how wireless link conditions affect the performance of a mobile application, from the physical channel to user experience.", ["Propagation: distance, obstacles, multipath", "Noise and interference, SNR", "Protocol behaviour: rate adaptation, retransmission, backoff", "Metrics: latency, throughput, packet loss", "User-visible example"], "Trace the chain: conditions lower signal quality, protocols respond by lowering the rate and retrying, which raises latency, lowers throughput and may lose packets. Illustrate with a video call while walking away from an access point."],
+["Compare contention-based and scheduled channel access.", ["Why a shared medium needs access rules", "Contention: Wi-Fi, carrier sensing, random backoff", "Scheduled: cellular, base station allocates resources", "Behaviour at low and high load", "Flexibility versus coordination overhead"], "Contention is simple and flexible and works well for bursty traffic at low load, but waiting and collisions grow with load. Scheduling gives predictable access at the cost of central coordination."],
+["'There is no universally best frequency.' Discuss.", ["Propagation distance", "Obstacle penetration", "Available bandwidth", "Antenna size", "Interference and reuse", "Applied example"], "Lower bands favour coverage and penetration; higher bands can offer more capacity and smaller antennas. The choice depends on environment, regulation and application, for example 2.4 GHz for reach and 5 GHz for speed at home."]
+]
+});
+</script>
+<script>
+QUIZ.push({
+title: "3. Connectivity",
+mcq: [
+["Which technology best suits a battery-powered wearable sending small readings to a phone?", ["BLE", "Wi-Fi", "5G", "NFC"], "BLE is built for low power and small exchanges."],
+["Which technology suits contactless payment?", ["NFC", "BLE", "Wi-Fi", "4G"], "A few centimetres of range makes the action deliberate."],
+["Which part of a cellular network provides radio access and supports handover between cells?", ["Radio Access Network", "Core Network", "Cloud service", "User Equipment"], "The core manages users, sessions and routing."],
+["The 5G base station is called:", ["gNodeB", "eNodeB", "EPC", "UPF"], "eNodeB is the 4G base station."],
+["Which is a control-plane task?", ["Registering a device", "Carrying video packets", "Delivering a chat message", "Carrying web page data"], "Control organises; the user plane carries data."],
+["Which service category targets very low delay and high reliability?", ["URLLC", "eMBB", "mMTC", "D2D"], "Typical example: industrial automation."],
+["A network slice is:", ["A logical network on shared physical infrastructure", "A separate set of towers for each application", "A part of the SIM card", "A type of handover"], "eMBB, URLLC and mMTC are requirement categories, not a limit of three slices."],
+["What is the main idea of D2D communication?", ["Nearby devices communicate directly", "All data must pass through the core", "Devices use cables", "It replaces the RAN everywhere"], "It can lower latency and network load."],
+["Which is a feature of the 5G Core compared with the 4G EPC?", ["Service-Based Architecture", "Bearer-only QoS", "No separation of control and user planes", "No support for edge placement"], "The UPF can also be placed near users."],
+["Moving from Wi-Fi to 5G during a call is:", ["Vertical handover", "Horizontal handover", "Network slicing", "Location update only"], "The access technology changes."],
+["Repeated switching between two cells near a boundary is called:", ["The ping-pong problem", "Fading margin", "Slicing", "Backoff"], "Thresholds and hysteresis reduce it."],
+["Location management mainly answers:", ["Where is the device?", "Which codec should be used?", "How wide is the channel?", "Who pays the bill?"], "Handover management keeps the active connection."],
+["Which is the correct handover order?", ["Measure, decide, prepare, switch, continue", "Switch, measure, decide, prepare, continue", "Decide, switch, measure, prepare, continue", "Prepare, switch, decide, measure, continue"], "Observe first, switch only after preparing."],
+["RTT is:", ["The time for a request to reach the destination and the reply to return", "Data delivered per second", "The fraction of lost packets", "The channel width"], "High RTT hurts interactive applications."]
+],
+short: [
+["Compare NFC, BLE, Wi-Fi and cellular using range and typical use.", ["NFC: very short, payment/access", "BLE: short, wearables/sensors", "Wi-Fi: local, high-speed Internet", "4G/5G: wide area, mobile Internet"], "NFC covers a few cm for payments; BLE short range for low-power sensors; Wi-Fi local areas for fast Internet; cellular wide areas for users on the move."],
+["Differentiate the RAN and the core network.", ["RAN: wireless access", "RAN: radio resources and handover", "Core: user and session management", "Core: routing and external networks"], "The RAN connects devices by radio, manages radio resources and handover. The core manages users and sessions, routes traffic and connects to external networks."],
+["Differentiate horizontal and vertical handover with examples.", ["Horizontal: same technology", "Example such as 5G cell to 5G cell", "Vertical: different technology", "Example such as Wi-Fi to 5G"], "Horizontal handover stays within one access technology (AP1 to AP2). Vertical handover moves between technologies (Wi-Fi to 5G)."],
+["What is the ping-pong problem and how can it be reduced?", ["Repeated A to B to A switching", "Caused by small fluctuations at a boundary", "Wasteful signalling", "Thresholds or hysteresis"], "Near a boundary, small signal changes cause repeated switching. Requiring the target to be better by a margin reduces it."],
+["Name the three performance measures used to evaluate a mobile connection.", ["RTT", "Throughput", "Packet loss"], "RTT measures delay both ways, throughput the data successfully delivered per unit time, and packet loss the fraction not arriving."]
+],
+essay: [
+["A patient's wearable sends data through a smartphone to hospital services, at home and while travelling. Design the connectivity strategy and justify it.", ["Wearable to phone: BLE", "Home: Wi-Fi", "Travelling: 4G/5G", "ID tap: NFC; large local transfer: Wi-Fi", "At least two factors per choice", "Handover effects during Wi-Fi to cellular"], "Assign a technology to each link and justify with range, data rate, power, mobility or infrastructure. Then explain that leaving home causes a vertical handover, which may briefly raise latency, lose packets or lower throughput, and suggest how the application should cope, such as buffering readings."],
+["Compare the 4G EPC and the 5G Core and explain why one network configuration is not enough.", ["Service-Based Architecture", "Network slicing", "Control and user plane separation", "UPF near users / edge", "QoS flows versus bearers", "eMBB, URLLC, mMTC examples"], "Contrast the architectures point by point, then explain that video, industrial control and sensor networks have different needs, which slicing meets on shared infrastructure."],
+["Explain mobility management, including handover decisions and their effect on applications.", ["Location management and handover management", "Five handover steps", "Decision factors: signal, load, service need, connection state", "Ping-pong problem", "Effects: latency, loss, throughput, interruption"], "Explain how the network finds the device and keeps its connection, walk through the handover process and decision factors, and describe the effects on calls, games and transfers."]
+]
+});
+</script>
+<script>
+// Appended after the first set, so saved answers keep their positions.
+QUIZ[0].mcq.push(
+["Which is NOT one of the core characteristics of mobile computing?", ["Fixed location", "Context awareness", "Resource limits", "Distributed work"], "The five are mobility, wireless, context awareness, resource limits and distributed work."],
+["Which stage of evolution is linked with the 2010s?", ["Cloud and IoT", "Portable computing", "First wireless data", "Edge and AI as today's stage"], "1980s-90s portable, late 1990s wireless data, 2000s smartphones, 2010s cloud and IoT, today edge and AI."],
+["Which is an external service in the mobile ecosystem?", ["A payment API", "The phone's accelerometer", "The device battery", "The app screen"], "External services include maps, identity, payments and notifications."],
+["Which sensor mainly measures rotation?", ["Gyroscope", "GPS", "NFC reader", "Camera flash"], "An accelerometer measures acceleration; a gyroscope measures rotation."],
+["Which belongs to the operating system and application side of a device?", ["App lifecycle and permissions", "Radio propagation", "Core network routing", "Database sharding"], "Also background execution on Android or iOS."],
+["What provides a controlled interface between the app and backend services?", ["API", "GPU", "BLE", "Sensor"], "Business logic sits in the application service behind it."],
+["Which design response suits changing device conditions?", ["Adapt quality, workload or update frequency", "Always use maximum quality", "Disable retries", "Remove local storage"], "Adaptation is the key response."],
+["Which is a political concern raised by mobile computing?", ["Surveillance and censorship", "Screen size", "Antenna length", "Memory fragmentation"], "Also the rapid spread of misinformation."],
+["The digital divide mainly refers to:", ["Unequal access to technology, for example due to cost", "The gap between 4G and 5G frequencies", "Separating the control and user planes", "Splitting work between edge and cloud"], "Listed under the economic aspects."],
+["Which is an emerging research direction?", ["Privacy-preserving mobile intelligence such as federated learning", "Replacing wireless links with cables", "Removing sensors from phones", "Returning to offline-only computing"], "Others: on-device AI, 6G research, IoT and wearables."],
+["Which statement about mobile, ubiquitous and pervasive computing is correct?", ["Mobile computing often provides the foundation for the other two", "They are completely unrelated", "Pervasive computing needs a desktop PC", "Ubiquitous means usable in one room only"], "The terms overlap in practice."]
+);
+QUIZ[0].short.push(
+["Why is mobile computing more than app development?", ["Device, wireless network, backend/cloud, edge, security and privacy", "Goal is to evaluate the whole system", "Example of a failure outside the app"], "An app is one part. Behaviour depends on the device, network, backend, edge and security together, for example a delivery app failing when the network drops."],
+["Compare traditional and mobile computing on four aspects.", ["Location", "Connectivity", "Resources", "Context"], "Fixed computing has a fixed location, stable links, fewer resource limits and a stable environment. Mobile may move, uses variable wireless links, is constrained by battery, CPU and memory, and its context changes."],
+["Name the five core characteristics of mobile computing.", ["Mobility", "Wireless", "Context awareness", "Resource limits", "Distributed"], "Users and devices move, connect wirelessly, react to context, work within limited resources and split work across device, edge and cloud."],
+["Outline the evolution of mobile computing.", ["Portable computing", "Wireless data", "Smartphones", "Cloud and IoT", "Edge and AI", "Convergence of technologies"], "It moved from portable laptops, to wireless data, to smartphones, to cloud and IoT, and now edge and AI. It is the convergence of several technologies, not one invention."],
+["Name the components of the mobile computing ecosystem.", ["Context and sensors", "Mobile device", "Wireless network", "Backend or cloud", "External services", "Edge"], "Sensors give context, the device runs the app, the network carries data, the backend stores and processes, external services add functions, and the edge gives nearby processing."],
+["Compare device, edge and cloud processing and list the factors that decide where to compute.", ["Device: lowest delay, local data", "Edge: nearby, low latency, filtering", "Cloud: large storage and compute", "Latency, privacy, energy, bandwidth, resources, data volume"], "The device gives immediacy, the edge quick nearby processing, the cloud scale. Choose using latency, privacy, energy, bandwidth, resources and data volume."],
+["List the device constraints and the design implication.", ["Battery", "CPU, GPU and heat", "Memory and storage", "Display and input", "Efficient, selective, adaptive software"], "Limited energy, processing with heat, memory and a small interface mean software should be efficient, selective and adaptive."],
+["Give two economic, two social and two political effects of mobile computing.", ["Two economic", "Two social", "Two political"], "Economic: mobile payments, new jobs, digital divide. Social: instant communication, access to education, privacy concerns. Political: citizen participation, misinformation, surveillance."]
+);
+
+QUIZ[1].mcq.push(
+["Which part of the spectrum does mobile communication mainly use?", ["Radio and microwave", "X-ray", "Ultraviolet", "Gamma"], "Cellular, Wi-Fi, Bluetooth and GNSS all sit there."],
+["Which is a common ISM band?", ["2.4 GHz", "500 THz", "3 kHz", "700 THz"], "Industrial, Scientific and Medical bands are shared."],
+["Which is typical of licensed spectrum?", ["Controlled access assigned by a regulator", "Free use by any transmitter without rules", "Used only by Bluetooth", "No interference management"], "Cellular networks commonly use it."],
+["A shorter wavelength allows:", ["Physically smaller antennas", "Better wall penetration in general", "Longer range in all conditions", "No fading"], "Antenna size scales with wavelength."],
+["Redirection of a signal in many directions by trees or rough surfaces is:", ["Scattering", "Diffraction", "Attenuation", "Modulation"], "It contributes to multipath."],
+["When copies of a signal partially cancel each other, this is:", ["Destructive interference", "Constructive interference", "Shadowing", "Multiplexing"], "The copies arrive out of phase."],
+["Line-of-sight is especially critical for:", ["Higher frequencies and directional links", "Cable Ethernet", "Very low frequencies only", "Databases"], "Obstacles block these more."],
+["Energy leaking from a neighbouring channel is:", ["Adjacent-channel interference", "Co-channel interference", "Thermal noise", "Path loss"], "Co-channel means the same channel."],
+["Which modulation changes only the frequency of the carrier?", ["FSK", "ASK", "PSK", "QAM"], "ASK changes amplitude and PSK changes phase."],
+["Which modulation is simple but sensitive to noise?", ["ASK", "FSK", "PSK", "OFDM"], "Noise directly disturbs amplitude."],
+["In TDM, users share a channel by using:", ["Different time slots", "Different cables", "Different SIM cards", "Random frequencies only"], "FDM uses different frequency bands."],
+["Why does CSMA/CA use random backoff?", ["So waiting devices do not all retry at once", "To increase signal power", "To widen the channel", "To encrypt the frame"], "Randomness reduces collisions."],
+["In Wi-Fi, a missing ACK leads to:", ["Retransmission after contending again", "The frame being counted as delivered", "A cellular handover", "A wider channel"], "ACK confirms receipt."],
+["What does HARQ do in cellular systems?", ["Quickly retransmits and can combine failed transmissions", "Assigns phone numbers", "Measures wavelength", "Replaces the scheduler"], "It follows ACK/NACK feedback."],
+["Doubling channel bandwidth under similar conditions:", ["Can roughly double PHY rate but does not guarantee double throughput", "Always doubles throughput exactly", "Halves the PHY rate", "Has no effect on any rate"], "Overhead and contention still apply."],
+["Which tool is used in the lab to inspect packets and timing?", ["Wireshark", "A spectrum licence", "A gyroscope", "A compiler"], "You compare delay, loss and throughput."]
+);
+QUIZ[1].short.push(
+["Why does wireless communication matter to mobile computing?", ["Mobility", "Ubiquity", "Diverse systems", "Part of the computing environment"], "It keeps moving users connected, makes access widely available and offers different technologies for different needs."],
+["Define frequency and wavelength and give their relationship.", ["Cycles per second", "Distance per cycle", "wavelength = c / f", "Inverse relationship"], "Frequency is cycles per second; wavelength is the distance covered in one cycle. Wavelength = c/f, so higher frequency means shorter wavelength."],
+["Compare licensed and unlicensed spectrum.", ["Who may use it", "Regulation still applies to unlicensed", "Interference levels", "Examples"], "Licensed spectrum is assigned and controlled (cellular). Unlicensed is shared under technical rules (Wi-Fi, Bluetooth) with more contention."],
+["Distinguish reflection, diffraction and scattering.", ["Reflection: bounce off large surfaces", "Diffraction: bend around edges", "Scattering: many directions from small or rough objects"], "All three create extra paths that lead to multipath."],
+["Compare fading and shadowing.", ["Fading: fluctuation from multipath and motion", "Shadowing: large obstacle blocks the path", "Speed of variation", "Effect on the link"], "Fading can vary quickly and causes unstable throughput; shadowing varies slowly and creates dead spots."],
+["Why is modulation needed? Name four schemes.", ["Puts data on a carrier suited to radio", "ASK", "FSK", "PSK", "QAM and its SNR need"], "Bits are carried by changing a carrier's amplitude (ASK), frequency (FSK), phase (PSK) or amplitude and phase (QAM). Dense schemes need good SNR."],
+["Distinguish FDM, TDM and OFDM.", ["FDM: separate frequency bands", "TDM: separate time slots", "OFDM: many orthogonal subcarriers", "OFDM suits multipath"], "FDM divides by frequency, TDM by time, and OFDM splits a wide channel into orthogonal subcarriers used in Wi-Fi, 4G and 5G."],
+["Describe the cellular transmission process.", ["Request or buffered data", "Scheduler assigns resource blocks", "Transmit on assignment", "ACK/NACK and HARQ"], "The base station schedules time-frequency resources based on demand and channel conditions, the transmission happens there, and HARQ handles failures."]
+);
+
+QUIZ[2].mcq.push(
+["Which Bluetooth type suits continuous wireless audio?", ["Bluetooth Classic", "BLE only", "NFC", "5G"], "BLE targets small, low-power exchanges."],
+["Why is a coverage area divided into cells?", ["To extend coverage, reuse radio resources and support many users", "To remove the need for base stations", "To stop users moving", "To use cables"], "Reuse is the key to capacity."],
+["UE stands for:", ["User Equipment", "Unified Edge", "Universal Ethernet", "User Encryption"], "Phone, tablet, vehicle or IoT device."],
+["Which generation introduced digital voice with basic data?", ["2G", "3G", "4G", "5G"], "3G mobile Internet, 4G IP broadband, 5G flexible services."],
+["Which EPC function verifies the subscriber and SIM?", ["User authentication", "Traffic routing", "QoS management", "IP connectivity"], "It happens before network access."],
+["Which EPC function gives suitable priority to different traffic?", ["QoS management", "Session management", "Mobility management", "Authentication"], "QoS means Quality of Service."],
+["Which service category suits huge numbers of smart-city sensors?", ["mMTC", "eMBB", "URLLC", "NFC"], "Many devices, small data."],
+["Which technologies help make network slicing practical?", ["Virtualization, SDN and orchestration", "NFC and BLE", "ASK and FSK", "Cables and hubs"], "Also cloud-native network functions."],
+["Which is a challenge of D2D communication?", ["Interference and resource coordination", "It always needs a longer path", "It cannot work nearby", "It removes security concerns"], "Security is also a challenge."],
+["Placing the 5G UPF near users mainly:", ["Reduces latency", "Increases wavelength", "Removes the RAN", "Prevents handover"], "It supports edge services."],
+["Which is a handover decision factor?", ["Load on the target network", "Phone colour", "App icon size", "Database schema"], "Also signal quality, service need and connection state."],
+["Jitter means:", ["Variation in delay", "Total data delivered", "Channel width", "Number of cells"], "It disturbs games and calls."],
+["Can a high-bandwidth connection still feel poor?", ["Yes, if latency or packet loss is high", "No, bandwidth decides everything", "Only on NFC", "Only when offline"], "Speed alone does not describe quality."]
+);
+QUIZ[2].short.push(
+["What four factors decide which connectivity technology to use?", ["Range", "Data rate", "Power", "Mobility"], "Choice is a trade-off among how far, how much data, how much energy and whether it must work while moving."],
+["Explain the cellular concept.", ["Area divided into cells", "Base station serves each", "Radio resource reuse", "Supports many users and coverage"], "Cells let an operator cover large areas and reuse limited spectrum."],
+["List the main functions of the 4G EPC.", ["Authentication", "Mobility management", "Session management", "IP connectivity and routing", "QoS, policy and charging", "Internet access"], "The EPC manages who connects, keeps sessions alive during movement, routes IP traffic and applies quality and charging rules."],
+["Distinguish the control plane from the user plane.", ["Control: registration, sessions, mobility", "User: actual application data", "Video call example"], "Setting up a call is control plane; the video packets are user plane."],
+["What is network slicing? Describe eMBB, URLLC and mMTC.", ["Logical networks on shared infrastructure", "eMBB", "URLLC", "mMTC", "Categories, not literal slices"], "Slicing tailors logical networks to needs: eMBB for high throughput, URLLC for low delay and reliability, mMTC for many devices."],
+["Explain D2D communication, with benefits and challenges.", ["Direct communication between nearby devices", "Lower latency, less load", "Applications", "Interference, security, coordination"], "Devices bypass the base station path for local exchange, useful for vehicles and public safety."],
+["Why is handover a decision problem?", ["Signal quality", "Network load", "Service need", "Connection state", "Not too early, late or often"], "Switching only on signal can pick a congested target or disrupt a session."]
+);
+
+// Exam-style questions that need knowledge from every lecture up to that point.
+QUIZ[1].combined = [
+["(Lectures 1-2) A delivery rider's app works well outdoors but becomes slow and loses updates inside a large shopping mall. Explain the likely wireless causes, their effect on performance, and how the system should be designed to cope.", ["L2: obstacles, attenuation, shadowing, multipath", "L2: interference and contention in a crowded place", "L2: retries lead to latency, lower throughput, loss", "L1: cache, queue and retry safely", "L1: adapt update frequency to save energy", "L1: systems view across device, network and backend"], "Walls cause attenuation and shadowing, reflections cause fading, and crowds add contention. Retransmissions and backoff raise delay and cut throughput. Design for it: store orders locally, queue status updates, retry without duplicating actions, send smaller updates and tell the user the sync state."],
+["(Lectures 1-2) 'Mobility changes the assumptions of software design.' Support this using what you know about wireless links.", ["L1: network and context can change", "L2: shared medium and propagation effects", "L2: SNR and throughput vary", "L1: design for failure from the start", "Concrete design examples"], "Fixed systems assume stable links. A moving device experiences multipath, fading and shadowing on a shared medium, so bandwidth and delay vary. Software must therefore adapt, cache, tolerate disconnection and manage energy."],
+["(Lectures 1-2) Should a mobile video analytics application process frames on the device, at the edge or in the cloud? Justify your answer.", ["L1: latency, privacy, energy, bandwidth, resources", "L2: wireless uplink limits and variability", "L2: throughput below PHY rate", "L1: trade-off and a justified choice", "Fallback when connectivity is poor"], "Sending raw video needs high, steady throughput, which wireless may not provide. A hybrid is reasonable: light filtering on the device, low-latency inference at the edge, storage and training in the cloud, with reduced quality or local mode when the link degrades."],
+["(Lectures 1-2) A university deploys hundreds of Wi-Fi and Bluetooth sensors for a smart campus. Identify the type of computing involved and discuss the wireless and system challenges.", ["L1: pervasive computing and IoT", "L1: edge filtering", "L2: ISM band sharing and interference", "L2: CSMA/CA under high load", "L1: energy and privacy"], "This is pervasive computing. Many devices in shared bands cause contention and interference. Use channel planning, send small infrequent data, filter at the edge, conserve battery and protect personal data."]
+];
+QUIZ[2].combined = [
+["(Lectures 1-3) A patient begins a video consultation on home Wi-Fi and continues it in a moving bus. Analyse the whole situation: forms of mobility, radio behaviour, network events, performance and design responses.", ["L1: user, device and session mobility", "L2: attenuation, fading, shadowing, interference", "L3: vertical handover to cellular, then horizontal between cells", "L3: RTT, throughput, packet loss, jitter", "L1: adapt video quality, buffer, reconnect", "L1: privacy and encryption of health data"], "The person and device move while the session must continue. Leaving home weakens Wi-Fi and triggers a vertical handover; the bus causes further handovers and fading. Calls may freeze, so the app should adapt bitrate, prioritise audio, reconnect without losing the session and protect health data."],
+["(Lectures 1-3) Design a mobile system for a smart ambulance that sends live vital signs and video to a hospital.", ["L1: device, network, edge, cloud, sensors", "L3: BLE for body sensors, 4G/5G for backhaul", "L3: URLLC or priority slice for vitals, eMBB for video", "L3: handover while driving", "L2: fading and coverage dead spots", "L1: local storage, retry and privacy"], "Sensors connect by BLE to a gateway, which uses cellular to reach edge and hospital services. Prioritise vital signs over video, expect handovers and dead spots, buffer locally and resend, and encrypt with access control."],
+["(Lectures 1-3) Compare how Wi-Fi and cellular share the radio channel and handle movement. Which would you rely on for a ride-hailing driver, and why?", ["L2: CSMA/CA contention", "L2: base station scheduling and HARQ", "L3: local coverage vs wide-area mobility", "L3: managed handover", "L1: constraints and offline resilience", "Clear justified choice"], "Wi-Fi contends for the channel and covers local areas; cellular schedules resources and manages handover over wide areas. Choose cellular for the driver, with caching and retry for dead spots."],
+["(Lectures 1-3) A factory wants robot control, 4K inspection video and thousands of sensors on one wireless infrastructure. Propose a solution.", ["L3: slicing with URLLC, eMBB, mMTC", "L3: UPF and edge near the factory", "L1: edge vs cloud placement", "L2: interference, multipath from metal, licensed spectrum", "L2: bandwidth need for video", "L1: security and privacy"], "Use 5G slices for the three needs and place processing and the UPF on site for low delay. Plan for reflections from metal and interference, give video wide channels, and isolate and secure each slice."],
+["(Lectures 1-3) A user says 'my phone shows full signal but the app is slow'. Diagnose systematically.", ["L2: signal strength is not throughput; interference and contention", "L3: measure RTT, throughput, loss", "L3: congestion on the serving cell or access point", "L1: backend, API or external service delay", "L1: device limits such as memory or heat", "Suggested test method such as Wireshark"], "Strong signal does not rule out contention, interference or congestion. Measure RTT, throughput and loss, inspect traffic, then check backend and third-party delays and device load before deciding."]
+];
+</script>
+<script>
+QUIZ.push({
+title: "4. Architectures",
+mcq: [
+["Which best describes a thin client?", ["Most logic and data stay on the server", "Most data is stored in local SQLite", "It works fully offline", "It needs no network"], "It is easy to update but depends on connectivity."],
+["Which problem becomes important with a thick client?", ["Synchronisation and conflicts", "No local storage at all", "Every tap needs a round trip", "No offline use"], "Data now lives in two places."],
+["Which is a function of mobile middleware?", ["Hiding communication complexity such as caching, sync and authentication", "Drawing pixels on the GPU", "Choosing radio frequency", "Compiling Dart"], "It sits between the app and backend or platform."],
+["Turning objects into a format such as JSON for transfer is:", ["Serialisation", "Pagination", "Rate limiting", "Handover"], "A common middleware function."],
+["In which style does every subscriber to a topic receive a message?", ["Publish-subscribe", "Request-response", "Blocking call", "Polling"], "A broker delivers to subscribers."],
+["Which product is a message queue?", ["RabbitMQ", "Flutter", "SQLite", "Wireshark"], "Kafka is event streaming; Firebase is BaaS."],
+["Microservices differ from broad SOA mainly in that they:", ["Are smaller, own their data and deploy independently", "Cannot use HTTP", "Share one database by design", "Run only on phones"], "One capability each."],
+["Which returns one compact response shaped for a mobile screen?", ["Backend-for-Frontend", "Circuit breaker", "ETag", "Jitter"], "It aggregates services server-side."],
+["Which is NOT normally a gateway task?", ["Rendering the mobile UI", "Routing", "Authentication", "Rate limiting"], "The gateway is one entry point."],
+["Four sequential calls with 80 ms RTT cost at least about:", ["320 ms", "80 ms", "20 ms", "800 ms"], "Each pays a round trip."],
+["A 304 Not Modified response means:", ["Use the cached copy; no body is sent", "The request failed", "The user must log in", "The server is down"], "Sent when the ETag still matches."],
+["Why version a mobile API?", ["Old app versions stay installed and must keep working", "To make payloads larger", "To avoid status codes", "Because phones cannot cache"], "You cannot update every phone at once."],
+["await in Dart:", ["Pauses that function without freezing the UI", "Creates a new thread", "Blocks the whole app", "Retries automatically"], "The event loop keeps running."],
+["Which is idempotent by HTTP semantics?", ["DELETE", "POST", "Neither GET nor PUT", "Every method"], "GET, PUT and DELETE are; POST is not."],
+["Which status should normally NOT be retried unchanged?", ["404", "503", "A GET timeout", "429 with Retry-After"], "Repeating will not change the result."],
+["Jitter is added to backoff to:", ["Stop clients retrying at the same moments", "Make every wait identical", "Remove the attempt limit", "Encrypt retries"], "It spreads the load."],
+["A circuit breaker in the half-open state:", ["Allows a test call", "Blocks calls for ever", "Allows unlimited calls", "Deletes the cache"], "Success closes it, failure reopens it."],
+["How is a POST payment made safe to retry?", ["Send an idempotency key reused on each retry", "Retry immediately many times", "Use a GET instead", "Ignore the response"], "The server detects the duplicate."],
+["p95 latency is:", ["The time within which 95% of requests finished", "The average of 95 requests", "95% of the mean", "The fastest request"], "It shows the slow tail."],
+["Latencies are 100, 110, 120, 130 and 1000 ms. The mean is:", ["292 ms", "120 ms", "1000 ms", "130 ms"], "1460 / 5."],
+["From the Android emulator, the laptop's FastAPI server is reached at:", ["10.0.2.2", "localhost", "127.0.0.1", "0.0.0.0 only"], "localhost means the emulator itself."]
+],
+short: [
+["Compare thin and thick clients and give an example of each.", ["Where logic and data live", "Network dependence and offline use", "Update and sync complexity", "Examples"], "Thin keeps logic on the server (banking): easy to update but network dependent. Thick keeps logic and data on the phone (notes): responsive and offline but needs sync."],
+["Define mobile middleware and give four functions.", ["Layer between app and backend or platform", "Hides complexity", "Four of: auth, serialisation, caching, sync, messaging, API access", "An example"], "Middleware hides communication and distribution complexity, providing authentication, caching, sync and messaging; Firebase is an example."],
+["Compare request-response, asynchronous messaging and publish-subscribe.", ["Caller waits", "Queue decouples in time", "Topic and broker, many receivers", "Example of each"], "Request-response couples both sides; a queue lets the sender continue; publish-subscribe also hides who receives."],
+["Distinguish an API gateway from a BFF.", ["Gateway: single entry for all clients", "Routing, auth, rate limiting", "BFF: tailored to one client type", "Aggregates and trims data"], "A gateway is one door for every client; a BFF is a backend shaped around mobile screens."],
+["How do pagination and ETag caching help mobile apps?", ["Pages reduce data and memory", "Faster first screen", "ETag identifies version", "304 with no body saves data and battery"], "Pagination fetches only what is needed; ETags avoid downloading unchanged data."],
+["Explain exponential backoff with jitter.", ["Waits grow, e.g. 1, 2, 4, 8 s", "Cap", "Random jitter", "Avoids thundering herd"], "wait = min(cap, base × 2^attempt) + random jitter, which reduces and spreads retries."],
+["Why is p95 reported with the mean?", ["Mean hides slow requests", "p95 shows user-facing tail", "Retries raise the tail", "Needs 50-100 samples"], "The mean can look fine while some users wait much longer."]
+],
+essay: [
+["Design the client-backend architecture for a food delivery app that must work on poor networks.", ["Hybrid client", "REST design: small payloads, BFF, pagination, caching, versioning", "Async UI with four states", "Resilience: timeout, backoff, idempotency, circuit breaker", "Middleware and push or queue use", "How it is measured"], "Use a hybrid client with cached menus, a mobile BFF, paged and cached APIs, asynchronous calls with loading, success, empty and error states, safe retries with an order idempotency key, and judge it by success rate and p95."],
+["Discuss when and how a mobile app should retry a failed request.", ["Transient vs permanent", "Idempotency", "Backoff and jitter, Retry-After", "Attempt cap and circuit breaker", "Costs: energy, load, latency", "Examples such as 404, 503, payment"], "Retry only transient failures of safe or keyed requests, wait increasingly, stop at a limit, and explain the cost trade-off with examples."]
+],
+combined: [
+["(Lectures 1-4) A bus ticketing app is used while commuting. Payments sometimes charge twice and screens freeze. Diagnose and redesign.", ["L1: mobility and design for failure", "L2: fading and poor signal raise loss", "L3: handover during travel", "L4: async calls and UI states", "L4: idempotency key, backoff", "L4: caching tickets and measuring p95"], "Handover and fading lose replies; blind retries charge twice. Use asynchronous calls, idempotency keys, status checks, cached tickets, backoff, and measure success rate and p95."],
+["(Lectures 1-4) Should a field-inspection app used in rural areas be thin or thick?", ["L1: constraints", "L2: propagation and coverage", "L3: cellular coverage and choice", "L4: thick or hybrid with sync", "L4: conflicts and queued uploads", "Justification"], "Poor coverage favours a thick or hybrid client that stores data locally and queues uploads, accepting sync complexity."]
+]
+});
+QUIZ.push({
+title: "5. Mobile OS",
+mcq: [
+["Which Android layer lets vendor hardware plug in?", ["Hardware Abstraction Layer", "ART", "App framework", "System apps"], "It sits above the kernel."],
+["How does Android isolate apps by default?", ["A separate Linux UID and sandbox, with SELinux", "Separate physical memory chips", "Only store review", "Passwords per app"], "The kernel enforces it."],
+["Binder helps permission checks because it:", ["Passes the caller's UID with each call", "Encrypts the screen", "Compiles Dart", "Stores user passwords"], "The service knows who is calling."],
+["Which service manages process lifecycle and priority?", ["ActivityManager", "PackageManager", "WindowManager", "NotificationManager"], "PackageManager handles packages and permissions."],
+["Which is true of iOS compared with Android?", ["Stricter, OS-scheduled background execution", "Fully open source", "Updates are more fragmented", "Sideloading is unrestricted"], "iOS is closed and centralised."],
+["In a release Flutter app, your Dart code:", ["Is AOT-compiled to native code, not run by ART", "Runs as bytecode on ART", "Runs in a browser", "Is interpreted by the kernel"], "Plugin Kotlin/Java code does run on ART."],
+["An ANR for input occurs after roughly:", ["5 seconds", "50 milliseconds", "1 minute", "16.7 ms"], "Do not block the main thread."],
+["async/await creates:", ["Neither a new thread nor a new isolate", "A new isolate", "A new process", "A new OS thread each time"], "It uses the event loop."],
+["Returning to a stopped, still-alive Activity calls:", ["onRestart, onStart, onResume", "onCreate only", "onDestroy, onCreate", "onResume only"], "onCreate is not repeated."],
+["Which callback is not guaranteed when a process is killed?", ["onDestroy", "onCreate", "onStart on launch", "onResume on launch"], "Save state early."],
+["Which process is killed first under memory pressure?", ["Cached", "Foreground", "Visible", "Service"], "lmkd kills the least important first."],
+["An iOS suspended app:", ["Gets no CPU time and may be terminated silently", "Runs normally", "Is always visible", "Keeps receiving callbacks before removal"], "It is frozen in memory."],
+["Location access is which kind of permission?", ["Runtime", "Install-time", "None needed", "Special access like exact alarms"], "The user is asked."],
+["Good permission UX includes:", ["Asking in context and handling denial", "Asking for everything at first launch", "Crashing if denied", "Hiding the reason"], "Denial is a normal state."],
+["In the tail-energy model, small frequent transfers are costly because:", ["Each pays the full tail", "They need more bandwidth", "The screen turns on", "They use no radio"], "The radio stays powered after sending."],
+["With transfer 0.24 J and tail 10 J, ten batched transfers use:", ["12.4 J", "102.4 J", "10.24 J", "2.4 J"], "10 × 0.24 + 10."],
+["For a deferrable upload you should use:", ["WorkManager with constraints", "A permanent wakelock", "An exact alarm", "A busy loop"], "It cooperates with Doze."],
+["Doze mainly:", ["Defers network and jobs while the phone is idle", "Raises CPU speed", "Uninstalls rare apps", "Blocks all notifications for ever"], "Work runs in maintenance windows."],
+["Which delivers push notifications to iOS?", ["APNs", "FCM only on device", "MQTT only", "Binder"], "FCM serves Android."],
+["Which tool shows Dart memory, frames and widgets?", ["Flutter DevTools", "Logcat", "adb", "Wireshark"], "The Android profiler sees the process."]
+],
+short: [
+["Describe the Android software stack.", ["Linux kernel", "HAL", "Native libraries and ART", "API framework", "Apps"], "From bottom: kernel, HAL, native libraries and ART, framework APIs, apps."],
+["How do sandboxing and Binder protect the system?", ["UID per app", "SELinux", "Calls cross processes", "UID stamped and checked at the service"], "Apps are isolated by the kernel and every service request carries a trustworthy identity."],
+["Give the Activity callbacks for open, Home, return and Back.", ["Open: create, start, resume", "Home: pause, stop", "Return: restart, start, resume", "Back: pause, stop, destroy"], "These are typical paths; onDestroy is not guaranteed on process death."],
+["How should an app be designed for process death?", ["Persist early", "Do not rely on closing callbacks", "Recover on launch", "Careful with interrupted payments"], "Save continuously, restore on launch, and check status or use idempotency before resending."],
+["Name the three permission categories with examples.", ["Install-time: internet", "Runtime: camera, location", "Special: exact alarms"], "Normal permissions are automatic, dangerous ones ask the user, special ones use settings."],
+["Explain push versus polling in energy terms.", ["Polling wakes radio repeatedly", "Tail cost", "Push uses a shared OS connection", "Not free but cheaper"], "Push avoids each app paying a tail to learn nothing changed."]
+],
+essay: [
+["Using the radio energy model, explain why mobile operating systems restrict background work.", ["Radio states", "Formula", "Worked comparison", "Doze and App Standby", "WorkManager and push", "Model limits"], "Explain promotion, active and tail, show batching saves energy (102.4 J vs 12.4 J), then link to OS policies and correct APIs."],
+["Compare how Android and iOS manage app execution and security.", ["Layers", "Sandboxing", "Lifecycle states", "Background policy", "Distribution and updates", "Permissions"], "Contrast openness, isolation mechanisms, process states, background limits, signing and review."]
+],
+combined: [
+["(Lectures 1-5) A delivery app must upload records, track location during a delivery and notify customers. Design it for battery, OS rules and unreliable networks.", ["L5: WorkManager for uploads", "L5: location foreground service and permission", "L5: FCM/APNs push", "L4: backoff and idempotency", "L3: cellular handover", "L1/L5: energy and privacy"], "Use deferrable WorkManager uploads, a typed foreground service during deliveries, server push, safe retries, and minimise location data."],
+["(Lectures 1-5) Retries improve reliability but cost energy. Discuss.", ["L2: loss on wireless links", "L4: backoff, jitter, caps", "L5: each retry pays a tail", "Batching versus spacing", "L1: trade-offs", "Justified approach"], "Spaced retries protect the server yet may create separate radio bursts; cap them and batch deferrable work."]
+]
+});
+QUIZ.push({
+title: "6. App quality",
+mcq: [
+["Which approach draws every pixel with its own renderer?", ["Flutter", "Native Android", "React Native", "Kotlin Multiplatform logic"], "One codebase for UI and logic."],
+["Kotlin Multiplatform typically shares:", ["Business logic, keeping native UI", "Only images", "Nothing", "A JavaScript runtime"], "Compose Multiplatform can share UI too."],
+["The Dart event loop:", ["Runs all microtasks, then takes one event", "Runs all events before microtasks", "Runs both in parallel", "Picks at random"], "Repeat."],
+["print A; Future prints B; scheduleMicrotask prints C; completed future then prints D; await zero delay; print E. Order?", ["A C D B E", "A B C D E", "A E B C D", "C D A B E"], "Sync, microtasks, then events."],
+["Which still blocks the UI isolate?", ["await Future(() => heavyLoop())", "await Isolate.run(heavyLoop)", "await http.get(uri)", "A pending timer"], "A Future delays work, it does not move it."],
+["120 ms of synchronous work at 60 Hz drops about:", ["7 frames", "1 frame", "60 frames", "120 frames"], "120 / 16.7."],
+["Moving JSON decoding to an isolate mainly improves:", ["Responsiveness", "Network bandwidth", "Total processing time always", "App size"], "Spawning and copying add overhead."],
+["Which is ephemeral state?", ["Password visibility in one field", "Logged-in user", "Shopping cart", "Sync status"], "setState is enough."],
+["The repository layer:", ["Offers one data API and hides the source", "Draws widgets", "Handles radio handover", "Signs the app"], "It is easy to fake in tests."],
+["In layered architecture, widgets should:", ["Never call HTTP directly", "Own the database", "Contain retry logic", "Depend upward from data sources"], "Dependencies point downward."],
+["In Provider, which call tells listeners to rebuild?", ["notifyListeners()", "dispose()", "pump()", "await"], "Used by ChangeNotifier."],
+["Which tests should be most numerous?", ["Unit", "Integration", "Manual store review", "Device farm only"], "Fast, cheap and precise."],
+["To test a loading state with an endless spinner, use:", ["pump()", "pumpAndSettle()", "A release build", "Hot reload"], "pumpAndSettle never settles."],
+["setState after dispose is prevented by:", ["Checking mounted", "Using debug mode", "Adding jitter", "Using const"], "The user may have left."],
+["The frame budget at 120 Hz is about:", ["8.3 ms", "16.7 ms", "33 ms", "120 ms"], "1000 / 120."],
+["A large blur mostly overloads the:", ["Raster thread", "Network", "Database", "DNS"], "Look at the raster bar."],
+["Network waiting shows up as:", ["Latency, not jank", "Dropped raster frames always", "A memory leak", "An ANR in Flutter always"], "No frame impact when awaited."],
+["Which builds long lists lazily?", ["ListView.builder", "Column with all items", "Opacity", "saveLayer"], "Items are built on demand."],
+["Which mode should be used to measure performance?", ["Profile", "Debug", "Hot reload", "Any mode"], "AOT with tracing."],
+["Which startup is slowest?", ["Cold", "Warm", "Hot", "Resume"], "The process is created from scratch."],
+["Why sign an app?", ["To prove updates come from you", "To reduce latency", "To add hot reload", "To avoid testing"], "The store checks the key."]
+],
+short: [
+["Compare four ways to build mobile apps.", ["Native", "Flutter", "React Native", "Kotlin Multiplatform", "A trade-off"], "They differ in where UI is rendered and how much code is shared."],
+["Explain why asynchronous is not the same as parallel.", ["await yields to the event loop", "Waiting does not block", "CPU work blocks", "Isolate gives parallelism"], "Async handles waiting; parallel execution needs another isolate."],
+["Distinguish ephemeral and app state.", ["One widget", "Shared across screens", "Examples", "setState vs structured approach"], "Scope decides the tool."],
+["Describe the layered architecture.", ["UI", "State/view-model", "Repository", "Data sources", "Downward dependencies"], "Each layer is replaceable and testable."],
+["Explain the test pyramid.", ["Unit", "Widget", "Integration", "Speed and confidence trade-off"], "Many fast unit tests, some widget tests, few integration tests."],
+["State the rules for measuring performance.", ["Not debug mode", "Repeat three times, mean and spread", "Fixed conditions", "One change at a time", "Emulator is relative"], "Build, measure, compare, analyse."],
+["Compare debug, profile and release builds.", ["JIT vs AOT", "Hot reload", "Tracing", "Purpose"], "Debug develops, profile measures, release ships."]
+],
+essay: [
+["An app freezes when loading an 8 MB response (800 ms transfer, 120 ms decode). Diagnose, fix and verify.", ["Waiting does not block", "Decode blocks, about 7 frames", "Isolate.run", "Pagination, fewer fields, compression", "Measure in profile mode"], "Move decoding to an isolate, shrink the payload, and verify with repeated profile-mode measurements."],
+["How does good architecture improve maintainability, testing and performance?", ["Layers", "Repository and fakes", "Provider and narrow rebuilds", "Unit and widget tests", "Common bugs"], "Separation lets you swap data sources, inject fakes and limit rebuilds."]
+],
+combined: [
+["(Lectures 1-6) Design a mobile health monitoring app from sensor to cloud and explain how you would ensure it is reliable and fast.", ["L1: ecosystem and privacy", "L2/L3: BLE, Wi-Fi/cellular, handover", "L4: API design and safe retry", "L5: foreground service, permissions, process death", "L6: layers, isolates, testing", "L6: measurement"], "Cover connectivity, backend design, OS rules, app architecture, test strategy and performance metrics, with justified choices."],
+["(Lectures 1-6) Users report: slow screens, battery drain and lost form data. Give a diagnosis plan.", ["L6: which metric and DevTools bar", "L4: RTT, chatty APIs, p95", "L5: radio tail, wakelocks, polling", "L5: process death and persistence", "L2/L3: network conditions", "Fix then re-measure"], "Measure each symptom separately, link it to its cause, apply one change at a time and compare."]
+]
+});
+</script>
+<script>
+const TYPES = { mcq: "Multiple choice", short: "Short answer", essay: "Essay", combined: "Combined exam" };
+const KEY = "mcs4302-revision";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+let lec = 0, type = "mcq";
+
+function el(tag, props = {}, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+}
+
+function shuffled(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function nav(id, entries, current, pick) {
+  document.getElementById(id).replaceChildren(...entries.map(([value, text]) =>
+    el("button", { textContent: text, className: value === current ? "on" : "", onclick: () => { pick(value); render(); } })));
+}
+
+function score() {
+  const box = document.getElementById("score");
+  if (type !== "mcq") { box.textContent = "Write your answer first, then check it against the model answer."; return; }
+  const all = QUIZ[lec].mcq;
+  let done = 0, right = 0;
+  all.forEach((q, i) => {
+    const pick = saved[`${lec}.mcq.${i}`];
+    if (pick !== undefined) { done++; if (pick === 0) right++; }
+  });
+  box.textContent = `Answered ${done} of ${all.length}. Correct: ${right}.`;
+}
+
+// In the data, the first option is always the correct one; order is shuffled on screen.
+function mcqCard([question, options, why], i) {
+  const id = `${lec}.mcq.${i}`;
+  const card = el("div", { className: "card" }, el("p", { textContent: `${i + 1}. ${question}` }));
+  const buttons = shuffled(options.map((text, n) => ({ text, n }))).map(o => {
+    const b = el("button", { className: "opt", textContent: o.text });
+    b.dataset.n = o.n;
+    b.onclick = () => { saved[id] = o.n; store(); reveal(o.n); score(); };
+    return b;
+  });
+  card.append(...buttons);
+  function reveal(pick) {
+    buttons.forEach(b => {
+      b.disabled = true;
+      const n = Number(b.dataset.n);
+      if (n === 0) { b.classList.add("right"); b.textContent = "✓ " + b.textContent; }
+      else if (n === pick) { b.classList.add("wrong"); b.textContent = "✗ " + b.textContent; }
+    });
+    const verdict = pick === 0 ? "Correct. " : `Not quite. The correct answer is "${options[0]}". `;
+    card.append(el("div", { className: "note", textContent: verdict + why }));
+  }
+  if (saved[id] !== undefined) reveal(saved[id]);
+  return card;
+}
+
+function writtenCard([question, points, model], i) {
+  const id = `${lec}.${type}.${i}`;
+  const state = saved[id] || (saved[id] = { text: "", ticks: [] });
+  const box = el("textarea", { rows: type === "short" ? 4 : 10, value: state.text, placeholder: "Type your answer here" });
+  box.oninput = () => { state.text = box.value; store(); };
+  const answer = el("div", { className: "note", hidden: true });
+  const tally = el("p", { className: "muted" });
+  const count = () => { tally.textContent = `You covered ${state.ticks.filter(Boolean).length} of ${points.length} key points.`; };
+  answer.append(el("p", {}, el("strong", { textContent: "Model answer: " }), model),
+    el("p", { textContent: "Tick each point your answer included:" }),
+    ...points.map((point, n) => {
+      const tick = el("input", { type: "checkbox", checked: !!state.ticks[n] });
+      tick.onchange = () => { state.ticks[n] = tick.checked; store(); count(); };
+      return el("label", {}, tick, " " + point);
+    }), tally);
+  count();
+  const button = el("button", { textContent: "Show model answer" });
+  button.onclick = () => {
+    answer.hidden = !answer.hidden;
+    button.textContent = answer.hidden ? "Show model answer" : "Hide model answer";
+  };
+  return el("div", { className: "card" }, el("p", { textContent: `${i + 1}. ${question}` }), box, button, answer);
+}
+
+function render() {
+  nav("lectures", QUIZ.map((l, i) => [i, l.title]), lec, v => lec = v);
+  if (!QUIZ[lec][type]) type = "mcq";
+  nav("types", Object.entries(TYPES).filter(([key]) => QUIZ[lec][key]), type, v => type = v);
+  const list = document.getElementById("list");
+  list.replaceChildren(...QUIZ[lec][type].map(type === "mcq" ? mcqCard : writtenCard));
+  const reset = el("button", { textContent: "Clear my answers in this section" });
+  reset.onclick = () => {
+    if (!confirm("Clear your answers in this section?")) return;
+    Object.keys(saved).filter(k => k.startsWith(`${lec}.${type}.`)).forEach(k => delete saved[k]);
+    store(); render();
+  };
+  list.append(reset);
+  score();
+}
+render();
+</script>
+</body>
+</html>
