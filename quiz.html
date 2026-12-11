@@ -498,6 +498,49 @@ combined: [
 });
 </script>
 <script>
+QUIZ.push({
+title: "11. IoT and wearables",
+mcq: [
+["In the three-layer IoT model, sensors belong to the:", ["Perception layer", "Network layer", "Application layer", "Core network"], "Perception senses and acts."],
+["Which can connect to the cloud without a phone?", ["A smart meter using NB-IoT", "A BLE-only heart-rate strap", "A classic headset", "A passive NFC card"], "The phone is one gateway, not the only one."],
+["Which is NOT a gateway role of the phone?", ["Measuring blood flow inside the watch", "Translating BLE to internet protocols", "Adding location context", "Showing alerts"], "The watch does the sensing."],
+["With D = 0.01, I_active = 10 mA and I_sleep = 0.01 mA, average current is about:", ["0.11 mA", "1 mA", "5 mA", "10 mA"], "0.1 + 0.0099."],
+["A 220 mAh cell at 0.11 mA lasts about:", ["83 days", "22 hours", "5 days", "5 years"], "About 2000 hours."],
+["Which radio suits tiny data over several kilometres at very low power?", ["LoRaWAN", "Wi-Fi", "BLE", "NFC"], "For example field sensors."],
+["In BLE, the watch that advertises is the:", ["Peripheral", "Central", "Broker", "Border router"], "The phone is the central."],
+["In GATT, services contain:", ["Characteristics", "Brokers", "Topics", "Cells"], "Characteristics hold values."],
+["The Notify property means:", ["The device pushes new values to a subscriber", "The phone must poll", "The value is write-only", "The link is closed"], "It saves power."],
+["Matter is:", ["An application standard over Thread, Wi-Fi or Ethernet", "A radio replacing BLE", "An MQTT broker", "A sensor"], "It defines meaning."],
+["An MQTT publisher sends messages to:", ["The broker", "Each subscriber directly", "The sensor", "A DNS server"], "The broker forwards."],
+["Which matches every patient's heart rate in ward 3?", ["hospital/ward3/+/hr", "hospital/ward3/#/hr", "hospital/+", "ward3/hr"], "+ is one level; # must be last."],
+["Which QoS may deliver duplicates?", ["QoS 1", "QoS 0", "QoS 2", "None"], "A lost PUBACK causes a resend."],
+["Best QoS for routine heart rate every second:", ["0", "1", "2", "Any with retained off only"], "The next sample replaces a lost one."],
+["Why might packet loss alone show little difference between QoS 0 and 1?", ["TCP already retransmits lost packets", "MQTT uses UDP", "QoS 1 is ignored", "Brokers drop duplicates always"], "Break the connection to see it."],
+["Which gives a new subscriber the latest value at once?", ["Retained message", "Last Will", "Clean session", "Keep-alive"], "Latest value."],
+["Last Will is published when:", ["The client disappears without disconnecting properly", "A new subscriber joins", "QoS 2 completes", "The topic is created"], "It signals status."],
+["Port 8883 is used for:", ["MQTT over TLS", "Plain MQTT", "HTTP", "BLE"], "1883 is plain."],
+["PPG measures heart rate using:", ["Light reflected from the skin", "GPS", "Air pressure", "Radio strength"], "A green LED and photodiode."],
+["The Strava case shows that:", ["Combined harmless data can reveal sensitive facts", "TLS was broken", "BLE is insecure by design", "Brokers cannot scale"], "Mosaic effect."]
+],
+short: [
+["Explain the three-layer IoT architecture using a heart-rate example.", ["Perception: watch senses", "Network: BLE and MQTT", "Application: dashboard or alert"], "The watch measures, the data moves over BLE and MQTT, and the doctor's app uses it."],
+["Why is the smartphone a good gateway, and what is the limitation?", ["Protocol translation", "Internet", "Context", "Screen", "Nearby and background limits"], "It bridges BLE to the internet and adds context, but only while near and permitted to run."],
+["Calculate battery life: 220 mAh, 10 mA awake, 0.01 mA asleep, awake 10% of the time.", ["I_avg = D·Ia + (1−D)·Is", "About 1.009 mA", "About 218 hours (9 days)"], "0.1×10 + 0.9×0.01 = 1.009 mA; 220/1.009 ≈ 218 h."],
+["Describe how a phone obtains heart-rate values over BLE.", ["Permissions", "Scan for service", "Connect", "Discover services", "Subscribe to notifications"], "The watch advertises, the phone scans, connects, finds characteristic 2A37 and enables notify."],
+["Compare the three MQTT QoS levels.", ["0 at most once", "1 at least once, PUBACK", "2 exactly once, four messages", "Cost trade-off"], "Higher levels give more certainty at more messages and battery."],
+["Differentiate retained messages, Last Will and persistent sessions.", ["Retained: latest value", "Will: unexpected disconnect", "Session: subscriptions and queued messages"], "They answer: what is the latest, is it alive, and what did I miss."]
+],
+essay: [
+["Design the MQTT communication for an elderly fall-alert band.", ["Topic tree", "QoS with reasons", "Retained and Last Will", "Subscriptions with wildcards", "Persistent session", "TLS and access rules"], "Use per-home topics, QoS 1 for falls, retained state, a will for offline status, least-privilege access and TLS."],
+["Discuss how a wearable system can save energy while staying useful and private.", ["Duty cycling", "BLE choice", "Process on device", "Batching and adaptive rate", "Light protocol", "Collect less"], "Sleep mostly, send results instead of raw data, batch, and minimise what is collected."]
+],
+combined: [
+["(Lectures 1-11) Design a remote patient monitoring system from sensor to doctor, covering connectivity, offline behaviour, security, privacy and processing placement.", ["L11: PPG, BLE, MQTT QoS and Last Will", "L2/L3: wireless limits and handover", "L5: background execution", "L7: buffering and sync", "L9: TLS, authentication, access control", "L10: device, edge, cloud placement"], "Sense and process on the watch, relay through the phone, publish securely with chosen QoS, buffer during outages, enforce access and minimise data."],
+["(Lectures 1-11) Alerts sometimes never reach the caregiver. Diagnose every possible link and fix.", ["BLE range or phone away", "App suspended by OS", "Network loss and handover", "QoS 0 or clean session", "Broker auth or topic mistake", "Last Will and monitoring"], "Check each hop, use QoS 1, persistent sessions, proper background APIs, status monitoring and end-to-end acknowledgement."]
+]
+});
+</script>
+<script>
 const TYPES = { mcq: "Multiple choice", short: "Short answer", essay: "Essay", combined: "Combined exam" };
 const KEY = "mcs4302-revision";
 let saved = {};
